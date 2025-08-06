@@ -8,6 +8,7 @@ const courseController = {
     try {
       const { error } = courseSchema.validate(req.body);
       if (error) throw new AppError(error.details[0].message, 400);
+      // get sections realted course how this will look like 
 
       const sections = JSON.parse(req.body.sections || '[]').map((section, sectionIndex) => ({
         ...section,
