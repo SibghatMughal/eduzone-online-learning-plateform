@@ -5,7 +5,7 @@ import { errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
-app.use(cors({ origin: 'http://localhost:3000' }));
+app.use(cors({ origin: 'http://localhost:8080' }));
 app.use(express.json());
 app.use(fileUpload());
 
