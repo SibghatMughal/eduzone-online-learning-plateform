@@ -1,15 +1,15 @@
 <template>
   <div class="course-card">
     <img
-      :src="course.instructor.avatar || 'https://via.placeholder.com/150'"
+      :src="course?.instructor?.avatar || 'https://via.placeholder.com/150'"
       alt="Instructor"
       class="course-image"
     />
-    <h3 class="course-title">{{ course.title }}</h3>
-    <p class="course-description">{{ course.description?.slice(0, 100) }}...</p>
-    <p class="course-instructor">By {{ course.instructor.username }}</p>
-    <p class="course-price">{{ course.price === 0 ? 'Free' : `$${course.price}` }}</p>
-    <router-link :to="`/courses/${course._id}`" class="btn-view-course">
+    <h3 class="course-title">{{ course?.title }}</h3>
+    <p class="course-description">{{ course?.description?.slice(0, 100) }}...</p>
+    <p class="course-instructor">By {{ course?.instructor?.username }}</p>
+    <p class="course-price">{{ course?.price === 0 ? 'Free' : `$${course?.price}` }}</p>
+    <router-link :to="`/courses/${course?._id}`" class="btn-view-course">
       View Course
     </router-link>
   </div>

@@ -6,14 +6,14 @@
         label="Email"
         type="email"
         name="email"
-        v-model="formData.email"
+        v-model:value="formData.email"
         required
       />
       <FormInput
         label="Password"
         type="password"
         name="password"
-        v-model="formData.password"
+        v-model:value="formData.password"
         required
       />
       <FormInput
@@ -21,7 +21,7 @@
         label="Username"
         type="text"
         name="username"
-        v-model="formData.username"
+        v-model:value="formData.username"
         required
       />
       <FormInput
@@ -29,7 +29,7 @@
         label="Bio"
         type="text"
         name="bio"
-        v-model="formData.bio"
+        v-model:value="formData.bio"
       />
       <div v-if="isSignup" class="form-group">
         <label class="form-label">Avatar</label>
@@ -49,6 +49,11 @@
 <script setup>
 import { ref } from 'vue';
 import FormInput from '../components/FormInput.vue';
+import { apiService } from '@/services/api';
+import { useAuthStore } from '@/stores/auth';
+import router from '@/router';
+
+const authStore = useAuthStore();
 
 const isSignup = ref(false);
 
@@ -65,8 +70,45 @@ const handleFileChange = (event) => {
 };
 
 const handleSubmit = async () => {
-  // Implement form submission logic here
-  console.log('Submitting:', formData.value);
+  const data = new FormData();
+  data.append('email', formData.value.email);
+  data.append('password', formData.value.password);
+  if (isSignup.value) {
+    data.append('username', formData.value.username);
+    data.append('bio', formData.value.bio);
+    if (formData.value.avatar) {
+      data.append('avatar', formData.value.avatar);
+    }
+  }
+
+
+  try {
+    if (isSignup.value) {
+      const response = await apiService.signup(data);
+      // Assume response has data.user and data.token
+      const user = await response.data.user;
+      const token = await response.data.token;
+      authStore.setCredentials({ user, token });
+      router.push('/dashboard'); // Redirect to dashboard after signup
+      alert('Registration successful! Please login.');
+      isSignup.value = false; // Switch to login after signup
+    } else {
+
+
+          const response = await apiService.login(data); // your API call
+    // Assume response has data.user and data.token
+    const user = await response.data.user;
+    const token = await response.data.token;
+
+    authStore.setCredentials({ user, token });
+    router.push('/dashboard'); // Redirect to dashboard after login
+      alert('Login successful!');
+      // Redirect or perform post-login actions
+    }
+  } catch (error) {
+    console.error('Authentication failed:', error);
+    alert('Authentication failed. Please try again.');
+  }
 };
 </script>
 

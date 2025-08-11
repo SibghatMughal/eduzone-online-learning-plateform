@@ -1,7 +1,7 @@
 // Import Vue Router
+import { useAuthStore } from '@/stores/auth';
 import { createRouter, createWebHistory } from 'vue-router';
 // Import Pinia store for auth
-import { useAuthStore } from '../stores/auth';
 
 // Lazy-load page components to reduce initial bundle size
 const Home = () => import('../pages/Home.vue');
@@ -67,6 +67,8 @@ const router = createRouter({
 // Route guard for authentication and RBAC
 router.beforeEach((to, from, next) => {
   const authStore = useAuthStore();
+
+  console.log("authStore", authStore);
   const isAuthenticated = !!authStore.token;
   const userRole = authStore.user?.role;
 

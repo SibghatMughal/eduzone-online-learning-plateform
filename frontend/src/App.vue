@@ -9,6 +9,20 @@
 
 <script setup>
 import Navbar from './components/Navbar.vue';
+import router from './router';
+import { useAuthStore } from './stores/auth';
+import { onMounted } from 'vue';
+const authStore = useAuthStore();
+
+onMounted(() => {
+  // if user is logged in then it should redirect to dashboard
+  if (authStore.token) {
+    router.push('/dashboard');
+  } else {
+    router.push('/auth');
+  }
+});
+
 </script>
 
 <style scoped>
@@ -21,6 +35,7 @@ import Navbar from './components/Navbar.vue';
   flex-direction: column;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   transition: background 0.5s ease;
+  overflow: scroll;
 }
 
 /* Dark mode override with a smooth gradient */
