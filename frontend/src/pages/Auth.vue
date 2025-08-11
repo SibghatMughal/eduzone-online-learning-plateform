@@ -47,8 +47,29 @@
 </template>
 
 <script setup>
-// (your existing script stays unchanged)
+import { ref } from 'vue';
+import FormInput from '../components/FormInput.vue';
+
+const isSignup = ref(false);
+
+const formData = ref({
+  email: '',
+  password: '',
+  username: '',
+  bio: '',
+  avatar: null,
+});
+
+const handleFileChange = (event) => {
+  formData.value.avatar = event.target.files[0];
+};
+
+const handleSubmit = async () => {
+  // Implement form submission logic here
+  console.log('Submitting:', formData.value);
+};
 </script>
+
 
 <style scoped>
 .auth-container {
